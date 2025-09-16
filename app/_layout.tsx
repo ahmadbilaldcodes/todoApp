@@ -1,44 +1,25 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { DarkTheme, DefaultTheme, ThemeProvider } from "@react-navigation/native";
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import "react-native-reanimated";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  initialRouteName: 'onboarding',
-};
+import { useColorScheme } from "@/hooks/use-color-scheme";
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      {/* <Stack.Screen 
-      name="createaccount" 
-      options={{ headerShown: false }} 
-      /> */}
+    <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
+      <Stack screenOptions={{ headerShown: false }}>
+        {/* ✅ Start with Onboarding first */}
+        <Stack.Screen name="onboarding" />
 
-      <Stack>
-        {/* Onboarding as main screen */}
-        <Stack.Screen
-          name="onboarding"
-          options={{ headerShown: false }}
-        />
-        <Stack.Screen
-          name="login"
-          options={{ headerShown: false }}
-        />
-
-        <Stack.Screen
-          name="startScreen"
-          options={{ headerShown: false }}
-
-        />
-        <Stack.Screen
-          name="modal"
-          options={{ presentation: 'modal', title: 'Modal' }}
-        />
+        {/* Other screens */}
+        <Stack.Screen name="startScreen" />
+        <Stack.Screen name="login" />
+        <Stack.Screen name="createAccount" />
+        <Stack.Screen name="home" />
+        {/* <Stack.Screen name="taskHome" />  if you need later */}
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>
