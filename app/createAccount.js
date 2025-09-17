@@ -117,7 +117,7 @@ export default function RegisterScreen() {
       {/* Already have account */}
       <TouchableOpacity
         style={styles.footer}
-        onPress={() => router.push("./login")}
+        onPress={() => router.push("./taskHome")}
       >
         <Text style={styles.footerText}>
           Already have an account? <Text style={styles.loginLink}>Login</Text>
@@ -230,4 +230,5 @@ const styles = StyleSheet.create({
     color: "#8c7ff8",
     fontWeight: "600",
   },
-});
+}
+);

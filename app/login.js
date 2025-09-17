@@ -1,5 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useNavigation, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
   Alert,
@@ -50,10 +50,10 @@ export default function LoginScreen() {
   const handleAppleLogin = () => {
     Alert.alert("Apple Login", "Try Again!");
   };
-   const navigation = useNavigation()
+
   return (
     <View style={styles.container}>
-      {/* ✅ Back Button at Top Right */}
+      {/* ✅ Back Button at Top Left */}
       <TouchableOpacity
         style={styles.backButton}
         onPress={() => router.push("./startScreen")}
@@ -64,25 +64,25 @@ export default function LoginScreen() {
       <Text style={styles.title}>Login</Text>
 
       <View style={styles.texts}>
-      <Text style={styles.text}>username</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="Username"
-        placeholderTextColor="#aaa"
-        autoCapitalize="none"
-        value={username}
-        onChangeText={setUsername}
-      />
+        <Text style={styles.text}>username</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Username"
+          placeholderTextColor="#aaa"
+          autoCapitalize="none"
+          value={username}
+          onChangeText={setUsername}
+        />
 
-      <Text style={styles.text}>password</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="Password"
-        placeholderTextColor="#aaa"
-        secureTextEntry
-        value={password}
-        onChangeText={setPassword}
-      />
+        <Text style={styles.text}>password</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Password"
+          placeholderTextColor="#aaa"
+          secureTextEntry
+          value={password}
+          onChangeText={setPassword}
+        />
       </View>
 
       {/* Login Button */}
@@ -97,29 +97,29 @@ export default function LoginScreen() {
       </View>
 
       {/* Google Login Button */}
-     <View style={styles.btns}>
-      <TouchableOpacity style={styles.googleButton} onPress={handleGoogleLogin}>
-        <View style={{ flexDirection: "row", alignItems: "center" }}>
-          <Image
-            source={{ uri: "https://img.icons8.com/color/48/google-logo.png" }}
-            style={styles.googleIcon}
-          />
-          <Text style={styles.googleText}>Login with Google</Text>
-        </View>
-      </TouchableOpacity>
+      <View style={styles.btns}>
+        <TouchableOpacity style={styles.googleButton} onPress={handleGoogleLogin}>
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <Image
+              source={{ uri: "https://img.icons8.com/color/48/google-logo.png" }}
+              style={styles.googleIcon}
+            />
+            <Text style={styles.googleText}>Login with Google</Text>
+          </View>
+        </TouchableOpacity>
 
-      {/* Apple Login Button */}
-      <TouchableOpacity style={styles.appleButton} onPress={handleAppleLogin}>
-        <View style={{ flexDirection: "row", alignItems: "center" }}>
-          <Image
-            source={{
-              uri: "https://img.icons8.com/ios-filled/50/ffffff/mac-os.png",
-            }}
-            style={styles.appleIcon}
-          />
-          <Text style={styles.appleText}>Login with Apple</Text>
-        </View>
-      </TouchableOpacity>
+        {/* Apple Login Button */}
+        <TouchableOpacity style={styles.appleButton} onPress={handleAppleLogin}>
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <Image
+              source={{
+                uri: "https://img.icons8.com/ios-filled/50/ffffff/mac-os.png",
+              }}
+              style={styles.appleIcon}
+            />
+            <Text style={styles.appleText}>Login with Apple</Text>
+          </View>
+        </TouchableOpacity>
       </View>
 
       {/* Register Link */}
@@ -144,16 +144,13 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: 15,
     left: 14,
-    // padding: 10,
-    // backgroundColor: "#333",
-    // borderRadius: 8,
-  },
+},
   backText: {
     color: "#fff",
     fontSize: 45,
   },
-  texts:{
-    marginBottom:20
+  texts: {
+    marginBottom: 20,
   },
   title: {
     fontSize: 34,
@@ -161,10 +158,10 @@ const styles = StyleSheet.create({
     color: "#fff",
     marginBottom: 10,
   },
-   text:{
+  text: {
     color: "#cbcacaff",
     fontSize: 16,
-    marginTop:15,
+    marginTop: 15,
     marginBottom: 16,
   },
   input: {
@@ -177,11 +174,16 @@ const styles = StyleSheet.create({
     borderColor: "#333",
   },
   loginButton: {
-     backgroundColor: "#8c7ff8",
+    backgroundColor: "#8c7ff8",
     paddingVertical: 15,
     borderRadius: 8,
     alignItems: "center",
     marginTop: 10,
+  },
+  loginText: {
+    color: "#fff",
+    fontSize: 18,
+    fontWeight: "600",
   },
   dividerContainer: {
     flexDirection: "row",
@@ -197,13 +199,9 @@ const styles = StyleSheet.create({
     color: "#aaa",
     marginHorizontal: 10,
   },
-  btns:{
-    gap:13
-  },
-  loginText: {
-    color: "#fff", 
-    fontSize: 18, fontWeight: "600" },
-
+  btns: {
+    gap: 13,
+},
   googleButton: {
     borderWidth: 2,
     alignItems: "center",
@@ -241,8 +239,7 @@ const styles = StyleSheet.create({
   registerContainer: {
     flexDirection: "row",
     justifyContent: "center",
-    marginTop: 10,
-
+  marginTop: 10,
   },
   normalText: { color: "#bbb", fontSize: 16 },
   registerText: { color: "#8c7ff8", fontSize: 16, fontWeight: "600" },

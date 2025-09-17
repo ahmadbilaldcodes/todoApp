@@ -26,6 +26,8 @@ export default function OnboardingScreen() {
 
   const handleNext = () => {
     if (step < steps.length - 1) {
+      console.log("step =",step?.lenght);
+      
       setStep(step + 1);
     } else {
         router.replace("/startScreen"); // ✅ go to startScreen
@@ -37,7 +39,7 @@ export default function OnboardingScreen() {
       setStep(step - 1);
     }
   };
-
+ 
   return (
     <View style={styles.container}>
       {/* SKIP */}
